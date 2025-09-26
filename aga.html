@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bootstrap Home Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .carousel-item {
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .carousel-caption {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .nav-link{
+      font-size: 1.5rem;
+    }
+    .nav-link:hover{
+      background-color:blue;
+      opacity: 0.7;
+    }
+
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .video-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(100%);
+    }
+
+    .overlay-content {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      animation: fadeInDown 2s ease;
+    }
+
+    p {
+      font-size: 1.5rem;
+      animation: fadeInUp 2.5s ease;
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    
+    #services {
+  background-image: url('darkhand.jpg'); /* Replace with your actual image file */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white; /* Optional: Makes text white for better contrast */
+}
+#about {
+  background-image: url('Educationimg.jpg'); /* Replace with your actual image file */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white; /* Optional: Makes text white for better contrast */
+}
+#contact  {
+  background-image: url('goldenblack.img.jpg'); /* Replace with your actual image file */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white; /* Optional: Makes text white for better contrast */
+}
+#sendBtn.loading {
+  pointer-events: none;
+  position: relative;
+  padding-right: 40px;
+}
+
+#sendBtn.loading::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+</style>
+
+
+</style>
+
+  </style>
+</head>
+<body>
+  <!-- Image Slider (Carousel) -->
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active" style="background-image: url('girlchild.jpg')">
+        <div class="carousel-caption text-white">
+          <p>"கல்வி என்னும் ஆயுதம் கொண்டு <br>வறுமை ஒழிப்போம்"</p>
+        </div>
+      </div>
+      <!-- <div class="carousel-item" style="background-image: url('widepic.jpg');">
+        <div class="carousel-caption text-white">
+           <h2><p>"தடம் மாறி போகாதே
+            <br> தடம் பதிக்கலாம் வா"</p></h2>
+        </div>
+       </div> -->
+       <div class="carousel-item active">
+  <div class="full-screen-bg d-flex align-items-center justify-content-center text-center text-white">
+    <div class="carousel-caption">
+      <h2>
+        <p>"தடம் மாறி போகாதே<br>தடம் பதிக்கலாம் வா"</p>
+      </h2>
+    </div>
+  </div>
+</div>
+<style>
+  .full-screen-bg {
+  background-image: url('correct.jpg'); /* Your image file */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh; /* Full viewport height */
+  width: 100vw;  /* Full viewport width */
+}
+
+</style>
+      <div class="carousel-item" style="background-image: url('Iwill.img.jpg');">
+        <div class="carousel-caption text-white">
+           <p>உயர்ந்தோம் உயர்த்துவோம்!!!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+
+  <!-- Background Video -->
+  <div class="video-background">
+    <video autoplay muted loop>
+      <source src="8061007-hd_1080_1920_25fps.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+    <div class="container">
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon text-dark"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link text-white" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white " href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link text-white " href="#service">services</a></li>
+          <li class="nav-item"><a class="nav-link text-white " href="Gallery.html">Gallery</a></li>
+         <li class="nav-item"><a class="nav-link text-white " href="puplications.html">publication</a></li>
+          <li class="nav-item"><a class="nav-link text-white " href="apply.html">Apply</a></li>
+          <li class="nav-item"><a class="nav-link text-white " href="#contact">Contact</a></li>
+          </ul>
+      </div>
+    </div>
+
+  </nav>
+
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="overlay-content container">
+      <div class="row">
+        <div class="col-12">
+          <h1><i>🎓WELCOME TO AGARAM FAMILY</i></h1>
+          <p>"இல்லாமை இல்லாமல் ஆக்குவோம்"</p>   
+   <!-- Logo After Home Section -->
+<div class="text-center" style="margin-top: 0; padding-top: 0;">
+  <img src="logo.png" alt="logo" width="300" height="240" class="rounded-circle">
+  <span class="fs-4 text-white ms-2"></span>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- About Section -->
+   <section id="about" class="text-white text-center p-5 bg-dark">
+  <div class="container">
+    <h2>About Us</h2>
+    <p>Education is the greatest weapon</p>
+
+    <button class="btn btn-outline-light mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#aboutFull" aria-expanded="false" aria-controls="aboutFull">
+      Read More
+    </button>
+
+    <div class="collapse mt-3 text-start" id="aboutFull">
+      <p>
+        India is on the cusp of change. The country is marching into the 21st century, rightly proud of all its advancements in science and technology, its spectacular improvements in infrastructure and IT. And yet, we're weighed down by devastating inequalities, by a huge population that remains untouched by well- meaning acts like the Right to Education, and a large gender inequality. At Agaram, we want to make a difference in the lives of the millions who are not yet touched by education.
+      </p>
+       
+        
+        <div class="media-body">
+            <h4>FOUNDER MESSAGE</h4>
+            <p>R.S. Suriya, Founder, Agaram Foundation.
+"I strongly believe that we can eliminate social evils and uplift the society only through education. Through Agaram, we reach out to deserving students from most backward parts of the country and provide them with opportunities to not only complete their education, but also transform into confident, competent and socially responsible individuals.
+
+"Education has got the power to make a human civilized and face the challenges of life. Education is an answer to the economic imbalance of an individual, religion and caste divide that prevails in the society and could be an important factor that blocks the above being transferred to the next generation."
+
+"I am confident that the beneficiaries of Agaram, whom we nurture today, will soon become the much needed catalysts to bring about the positive transformation in their families, communities and society at large."
+      </p>
+        </div>
+        </div>
+      
+</section>
+ <hr>
+ <!-- Services Section -->
+  <section id="services" class="text-white bg-light py-4">
+    <div class="container">
+      <h3 class="text-center mb-4">OUR SERVICES</h3>
+
+      <!-- Repeat this row for each service -->
+      <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+          <img src="grade.jpg" class="media-object" style="width: 300px;">
+        </div>
+        <div class="col-md-8">
+          <h4>VIDHAI</h4>
+          <p>Working closely with the students from remote parts of Tamilnadu and addressing their challenges helped Agaram to understand the ground realities in providing equal opportunities for quality education. It also helped Agaram to evaluate the needs and made the team realise that their efforts have to become manifold to make any real difference in the lives of these children.
+
+Setup for the specific purpose of putting the benefits of good education within the grasp of the underprivileged, agaram has tried to reach out to the neediest of the millions of disadvantaged children across tamilnadu, predominally first generation learners studying in rural government schools.
+
+Every year agram receives thousands of applications requesting financial help for higher education.
+          </p>
+        </div>
+      </div>
+     <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+                <img src="hostel.jpg" class="media-object" style="width: 300px;">
+            </div>
+            <div class="col-md-8">
+                <h4 class="media-heading">AGARAM HOSTELS</h4>
+                <p>Agaram believes that the hostel experience is necessary for the students to transition from the confines of their poverty stricken rural lives to living in the larger world. It is an important element in enabling the students to flower and emerge as confident individuals. taking charge of their own destinies.There are educational institutions across the state which offers admission for our students and the college fee for the same is borne by the college themselves as a part of their social responsibility, but however the food and accommodation for the children is Agaram's responsibility, this year close to 100 students are admitted across a few colleges and their expenses are being met by the organization.</p>
+            </div>
+            <hr>
+        <!--Right-aligned-->
+        <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+                <img src="tribal.jpg" class="media-object" style="width: 300px;">
+            </div>
+             <div class="col-md-8">
+                <h4 class="media-heading">NAMADHU PALLI</h4>
+                <p>Agaram With the support of our alumnus, students and corporate completed the repair and rebuilding of three of our government schools under the Namathu palli project. Agaram aims to develop the Government school students holistically in terms of Ownership, Skills, kindle their interest in Sports, arts & science. Thus making their learning curve a enjoyable and memorable experience, volunteers are the driving factors for this program, they device and understand the childrens need and become the powerhouse of confidence and guiding factors for the children and completely involve in implementing.</p>
+            </div>
+            <hr>
+
+        <!--top aligned media object-->
+        <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+                <img src="placement.jpg" class="media-object" style="width: 300px;">
+            </div>
+            <div class="col-md-8">
+                <h4 class="meadia-heading">PLACEMENT</h4>
+                <p>Agaram realizes that student employeebility is crucial to success and hence has taken the responsibility of preparing students for the world of work the Agaram employability program is designed to be forward looking and this backed by industry research guide by export from where from various walk of life and supported by a team of energetic volunteers this innovative and ambitious program is designed to equip the students to be well adjusted and consequently perform and succeed in the competitive corporate world.</p>
+            </div>
+        </div><hr>
+        <!--middle aligned object-->
+        <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+                <img src="mentor.jpg" class="media-object" style="width: 300px;">
+            </div>
+             <div class="col-md-8">
+                <h4 class="media-heading">MENTORSHIP</h4>
+                <p>This is built through regular communication between the two individuals. Mentors and their wards are constantly in touch with each other through phone, emails and meet during workshops that are conducted at least once a month. This relationship is based on mutual trust, helps to build the self worth in the student and increase his / her educational aspirations and improves educational outcomes.</p>
+            </div>
+        </div><hr>
+        <!--bottom aligned media object-->
+        <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+                <img src="event.jpg" class="media-object" style="width: 300px;">
+            </div> 
+             <div class="col-md-8">
+                <h4 class="media-heading">EVENTS</h4>
+                <p>Agaram  students are groomed holistically through workshops and seminars and are transformed into confident competent and socially responsible individuals the workshops have been conceptualized and  fine turned on the basic of suggestions given by the mentors industry experts and also  by the students themselves. the training and workshops that are organized include session on personality development, value education, leadership, management and student wellbeing.</p>
+        </div>
+      
+    </div>
+  </section>
+<hr>
+
+     
+      
+  <section id="contact" class="bg-light text-white py-4">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <form>
+        <div class="mb-3">
+          <label>NAME</label>
+          <input type="text" class="form-control" placeholder="Your Name" />
+        </div>
+        <div class="mb-3">
+          <label>EMAIL</label>
+          <input type="email" class="form-control" placeholder="Your Email" />
+        </div>
+        <div class="mb-3">
+          <label>MESSAGE</label>
+          <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+        </div>
+        <button id="sendBtn" type="submit" class="btn btn-primary">
+  <span>SEND</span>
+</button>
+      </form>
+    </div>
+  </section>
+  <script>
+document.querySelector("form").addEventListener("submit", function (e) {
+  e.preventDefault(); // Prevent actual form submission
+
+  const btn = document.getElementById("sendBtn");
+  const originalText = btn.innerHTML;
+
+  // Start loading
+  btn.classList.add("loading");
+  btn.innerHTML = "Sending";
+
+  // Simulate form sending delay
+  setTimeout(() => {
+    btn.classList.remove("loading");
+    btn.innerHTML = "✅ Message Sent";
+
+    // Optionally reset the form
+    this.reset();
+
+    // Optionally change back to SEND after 3s
+    setTimeout(() => {
+      btn.innerHTML = "<span>SEND</span>";
+    }, 3000);
+  }, 2000); // 2-second fake send
+});
+</script>
+
+  
+
+  <!-- Footer -->
+ <h5> <footer class="bg-dark text-white text-center py-3">
+    📌4/15, Arulambal Street, T.Nagar, Chennai - 600 017<br>
+    📞Support: +91 98418 91000<br>
+    ✉️Email: info@agaram.in
+  </footer></h5>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
